@@ -1,0 +1,27 @@
+.DS_Store
+.godot/
+*.tmp
+*.bak
+*.log
+*.keystore
+*.jks
+*.p12
+*.pfx
+*.mobileprovision
+export_credentials.cfg
+/春不尽/发行/
+/春不尽/检验/
+
+# 完整工程的本地运行资源。文档配图保留在 docs/images 和历史记录中。
+/春不尽/Godot/**/*.import
+/春不尽/Godot/**/*.glb
+/春不尽/Godot/**/*.res
+/春不尽/Godot/**/*.jpg
+/春不尽/Godot/**/*.png
+/春不尽/Godot/**/*.svg
+/春不尽/Godot/**/*.icns
+/春不尽/Godot/**/*.ico
+/春不尽/Godot/**/*.mp3
+/春不尽/Godot/**/*.ogg
+/春不尽/Godot/**/*.ogv
+/春不尽/Godot/**/*.wav
