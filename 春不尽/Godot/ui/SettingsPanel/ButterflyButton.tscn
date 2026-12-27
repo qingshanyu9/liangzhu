@@ -1,0 +1,12 @@
+[gd_scene load_steps=3 format=3]
+
+[ext_resource type="Script" path="ButterflyButton.gd" id="1_logic"]
+[ext_resource type="Texture2D" path="art/butterfly.png" id="2_wings"]
+
+[node name="ButterflyButton" type="TextureButton"]
+offset_right = 498.0
+offset_bottom = 332.0
+focus_mode = 0
+mouse_default_cursor_shape = 0
+texture_normal = ExtResource("2_wings")
+script = ExtResource("1_logic")

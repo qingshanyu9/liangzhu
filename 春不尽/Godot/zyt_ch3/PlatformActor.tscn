@@ -1,0 +1,18 @@
+[gd_scene load_steps=4 format=3]
+
+[ext_resource type="Script" path="res://zyt_ch3/PlatformActor.gd" id="1"]
+[ext_resource type="PackedScene" path="res://zyt_ch3/ZhuYingtai.tscn" id="2"]
+
+[sub_resource type="CapsuleShape3D" id="player_capsule"]
+radius = 0.18
+height = 1.64
+
+[node name="YingtaiBody" type="CharacterBody3D"]
+floor_snap_length = 0.06
+script = ExtResource("1")
+
+[node name="BodyShape" type="CollisionShape3D" parent="."]
+position = Vector3(0, 0.82, 0)
+shape = SubResource("player_capsule")
+
+[node name="ZhuYingtai" parent="." instance=ExtResource("2")]

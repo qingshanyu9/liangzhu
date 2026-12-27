@@ -1,0 +1,421 @@
+[gd_scene load_steps=28 format=3]
+
+[ext_resource type="Script" path="SettingsPanel.gd" id="1_script"]
+[ext_resource type="PackedScene" path="ButterflyButton.tscn" id="2_hero"]
+[ext_resource type="Texture2D" path="art/leave.png" id="leave"]
+[ext_resource type="Texture2D" path="art/quality0.png" id="quality0"]
+[ext_resource type="Texture2D" path="art/quality0on.png" id="quality0on"]
+[ext_resource type="Texture2D" path="art/quality1.png" id="quality1"]
+[ext_resource type="Texture2D" path="art/quality1on.png" id="quality1on"]
+[ext_resource type="Texture2D" path="art/quality2.png" id="quality2"]
+[ext_resource type="Texture2D" path="art/quality2on.png" id="quality2on"]
+[ext_resource type="Texture2D" path="art/quality3.png" id="quality3"]
+[ext_resource type="Texture2D" path="art/quality3on.png" id="quality3on"]
+[ext_resource type="Texture2D" path="art/fog0.png" id="fog0"]
+[ext_resource type="Texture2D" path="art/fog0on.png" id="fog0on"]
+[ext_resource type="Texture2D" path="art/fog1.png" id="fog1"]
+[ext_resource type="Texture2D" path="art/fog1on.png" id="fog1on"]
+[ext_resource type="Texture2D" path="art/fog2.png" id="fog2"]
+[ext_resource type="Texture2D" path="art/fog2on.png" id="fog2on"]
+[ext_resource type="Texture2D" path="art/fixed.png" id="fixed"]
+[ext_resource type="Texture2D" path="art/left.png" id="left"]
+[ext_resource type="Texture2D" path="art/close.png" id="close"]
+[ext_resource type="Texture2D" path="art/line.png" id="line"]
+[ext_resource type="Texture2D" path="art/thumb.png" id="thumb"]
+[ext_resource type="Texture2D" path="art/handle.png" id="handle"]
+[ext_resource type="Texture2D" path="art/numbers.png" id="numbers"]
+[ext_resource type="Texture2D" path="art/saveok.png" id="saveok"]
+
+[sub_resource type="ButtonGroup" id="qualityGroup"]
+resource_local_to_scene = true
+
+[sub_resource type="ButtonGroup" id="fogGroup"]
+resource_local_to_scene = true
+
+[node name="SettingsPanel" type="Control"]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_script")
+
+[node name="Panel" type="TextureRect" parent="."]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 120.0
+offset_right = 3000.0
+offset_bottom = 1320.0
+mouse_filter = 2
+texture = ExtResource("fixed")
+
+[node name="SettingsTitle" type="TextureButton" parent="Panel"]
+layout_mode = 0
+offset_left = 49.0
+offset_top = 120.0
+offset_right = 295.0
+offset_bottom = 652.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("left")
+
+[node name="Music" type="Control" parent="Panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 203.0
+offset_right = 2400.0
+offset_bottom = 333.0
+mouse_filter = 2
+
+[node name="Fill" type="Control" parent="Panel/Music"]
+layout_mode = 0
+offset_left = 1119.0
+offset_top = 29.0
+offset_right = 1936.0
+offset_bottom = 101.0
+mouse_filter = 2
+clip_contents = true
+
+[node name="Ink" type="TextureRect" parent="Panel/Music/Fill"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1050.0
+offset_bottom = 72.0
+mouse_filter = 2
+texture = ExtResource("line")
+
+[node name="Sword" type="TextureRect" parent="Panel/Music"]
+layout_mode = 0
+offset_left = 952.0
+offset_top = 12.0
+offset_right = 1173.0
+offset_bottom = 118.0
+mouse_filter = 2
+texture = ExtResource("handle")
+
+[node name="Thumb" type="TextureRect" parent="Panel/Music"]
+layout_mode = 0
+offset_left = 1891.0
+offset_top = -2.0
+offset_right = 1981.0
+offset_bottom = 132.0
+mouse_filter = 2
+texture = ExtResource("thumb")
+
+[node name="Value" type="Sprite2D" parent="Panel/Music"]
+position = Vector2(2188, 67)
+texture = ExtResource("numbers")
+hframes = 10
+vframes = 11
+frame = 80
+
+[node name="Input" type="HSlider" parent="Panel/Music"]
+layout_mode = 0
+offset_left = 1103.0
+offset_top = 0.0
+offset_right = 2178.0
+offset_bottom = 130.0
+self_modulate = Color(1, 1, 1, 0)
+mouse_default_cursor_shape = 10
+theme_override_icons/grabber = ExtResource("thumb")
+theme_override_icons/grabber_highlight = ExtResource("thumb")
+step = 1.0
+value = 80.0
+scrollable = false
+
+[node name="SFX" type="Control" parent="Panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 337.0
+offset_right = 2400.0
+offset_bottom = 467.0
+mouse_filter = 2
+
+[node name="Fill" type="Control" parent="Panel/SFX"]
+layout_mode = 0
+offset_left = 1119.0
+offset_top = 29.0
+offset_right = 1739.0
+offset_bottom = 101.0
+mouse_filter = 2
+clip_contents = true
+
+[node name="Ink" type="TextureRect" parent="Panel/SFX/Fill"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1050.0
+offset_bottom = 72.0
+mouse_filter = 2
+texture = ExtResource("line")
+
+[node name="Sword" type="TextureRect" parent="Panel/SFX"]
+layout_mode = 0
+offset_left = 952.0
+offset_top = 12.0
+offset_right = 1173.0
+offset_bottom = 118.0
+mouse_filter = 2
+texture = ExtResource("handle")
+
+[node name="Thumb" type="TextureRect" parent="Panel/SFX"]
+layout_mode = 0
+offset_left = 1694.0
+offset_top = -2.0
+offset_right = 1784.0
+offset_bottom = 132.0
+mouse_filter = 2
+texture = ExtResource("thumb")
+
+[node name="Value" type="Sprite2D" parent="Panel/SFX"]
+position = Vector2(2188, 67)
+texture = ExtResource("numbers")
+hframes = 10
+vframes = 11
+frame = 60
+
+[node name="Input" type="HSlider" parent="Panel/SFX"]
+layout_mode = 0
+offset_left = 1103.0
+offset_top = 0.0
+offset_right = 2178.0
+offset_bottom = 130.0
+self_modulate = Color(1, 1, 1, 0)
+mouse_default_cursor_shape = 10
+theme_override_icons/grabber = ExtResource("thumb")
+theme_override_icons/grabber_highlight = ExtResource("thumb")
+step = 1.0
+value = 60.0
+scrollable = false
+
+[node name="Brightness" type="Control" parent="Panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 471.0
+offset_right = 2400.0
+offset_bottom = 601.0
+mouse_filter = 2
+
+[node name="Fill" type="Control" parent="Panel/Brightness"]
+layout_mode = 0
+offset_left = 1119.0
+offset_top = 29.0
+offset_right = 1641.0
+offset_bottom = 101.0
+mouse_filter = 2
+clip_contents = true
+
+[node name="Ink" type="TextureRect" parent="Panel/Brightness/Fill"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 0.0
+offset_right = 1050.0
+offset_bottom = 72.0
+mouse_filter = 2
+texture = ExtResource("line")
+
+[node name="Sword" type="TextureRect" parent="Panel/Brightness"]
+layout_mode = 0
+offset_left = 952.0
+offset_top = 12.0
+offset_right = 1173.0
+offset_bottom = 118.0
+mouse_filter = 2
+texture = ExtResource("handle")
+
+[node name="Thumb" type="TextureRect" parent="Panel/Brightness"]
+layout_mode = 0
+offset_left = 1596.0
+offset_top = -2.0
+offset_right = 1686.0
+offset_bottom = 132.0
+mouse_filter = 2
+texture = ExtResource("thumb")
+
+[node name="Value" type="Sprite2D" parent="Panel/Brightness"]
+position = Vector2(2188, 67)
+texture = ExtResource("numbers")
+hframes = 10
+vframes = 11
+frame = 50
+
+[node name="Input" type="HSlider" parent="Panel/Brightness"]
+layout_mode = 0
+offset_left = 1103.0
+offset_top = 0.0
+offset_right = 2178.0
+offset_bottom = 130.0
+self_modulate = Color(1, 1, 1, 0)
+mouse_default_cursor_shape = 10
+theme_override_icons/grabber = ExtResource("thumb")
+theme_override_icons/grabber_highlight = ExtResource("thumb")
+step = 1.0
+value = 50.0
+scrollable = false
+
+[node name="Quality" type="Control" parent="Panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 616.0
+offset_right = 2400.0
+offset_bottom = 736.0
+mouse_filter = 2
+
+[node name="Option0" type="TextureButton" parent="Panel/Quality"]
+layout_mode = 0
+offset_left = 957.0
+offset_top = 0.0
+offset_right = 1269.0
+offset_bottom = 120.0
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 3
+toggle_mode = true
+button_group = SubResource("qualityGroup")
+button_pressed = false
+texture_normal = ExtResource("quality0")
+texture_pressed = ExtResource("quality0on")
+
+[node name="Option1" type="TextureButton" parent="Panel/Quality"]
+layout_mode = 0
+offset_left = 1281.0
+offset_top = 0.0
+offset_right = 1592.0
+offset_bottom = 120.0
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 3
+toggle_mode = true
+button_group = SubResource("qualityGroup")
+button_pressed = false
+texture_normal = ExtResource("quality1")
+texture_pressed = ExtResource("quality1on")
+
+[node name="Option2" type="TextureButton" parent="Panel/Quality"]
+layout_mode = 0
+offset_left = 1604.0
+offset_top = 0.0
+offset_right = 1916.0
+offset_bottom = 120.0
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 3
+toggle_mode = true
+button_group = SubResource("qualityGroup")
+button_pressed = true
+texture_normal = ExtResource("quality2")
+texture_pressed = ExtResource("quality2on")
+
+[node name="Option3" type="TextureButton" parent="Panel/Quality"]
+layout_mode = 0
+offset_left = 1928.0
+offset_top = 0.0
+offset_right = 2239.0
+offset_bottom = 120.0
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 3
+toggle_mode = true
+button_group = SubResource("qualityGroup")
+button_pressed = false
+texture_normal = ExtResource("quality3")
+texture_pressed = ExtResource("quality3on")
+
+[node name="Fog" type="Control" parent="Panel"]
+layout_mode = 0
+offset_left = 0.0
+offset_top = 750.0
+offset_right = 2400.0
+offset_bottom = 870.0
+mouse_filter = 2
+
+[node name="Option0" type="TextureButton" parent="Panel/Fog"]
+layout_mode = 0
+offset_left = 957.0
+offset_top = 0.0
+offset_right = 1376.0
+offset_bottom = 120.0
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 3
+toggle_mode = true
+button_group = SubResource("fogGroup")
+button_pressed = false
+texture_normal = ExtResource("fog0")
+texture_pressed = ExtResource("fog0on")
+
+[node name="Option1" type="TextureButton" parent="Panel/Fog"]
+layout_mode = 0
+offset_left = 1388.0
+offset_top = 0.0
+offset_right = 1808.0
+offset_bottom = 120.0
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 3
+toggle_mode = true
+button_group = SubResource("fogGroup")
+button_pressed = true
+texture_normal = ExtResource("fog1")
+texture_pressed = ExtResource("fog1on")
+
+[node name="Option2" type="TextureButton" parent="Panel/Fog"]
+layout_mode = 0
+offset_left = 1820.0
+offset_top = 0.0
+offset_right = 2239.0
+offset_bottom = 120.0
+mouse_default_cursor_shape = 2
+ignore_texture_size = true
+stretch_mode = 3
+toggle_mode = true
+button_group = SubResource("fogGroup")
+button_pressed = false
+texture_normal = ExtResource("fog2")
+texture_pressed = ExtResource("fog2on")
+
+[node name="AutoSave" type="TextureButton" parent="Panel"]
+layout_mode = 0
+offset_left = 556.0
+offset_top = 876.0
+offset_right = 934.0
+offset_bottom = 1020.0
+mouse_default_cursor_shape = 2
+toggle_mode = true
+button_pressed = true
+
+[node name="Mark" type="TextureRect" parent="Panel/AutoSave"]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 7.0
+offset_right = 146.0
+offset_bottom = 129.0
+mouse_filter = 2
+texture = ExtResource("saveok")
+
+[node name="LeaveLevel" type="TextureButton" parent="Panel"]
+layout_mode = 0
+offset_left = 2248.0
+offset_top = 990.0
+offset_right = 2656.0
+offset_bottom = 1126.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("leave")
+
+[node name="Close" type="TextureButton" parent="Panel"]
+layout_mode = 0
+offset_left = 2492.0
+offset_top = 194.0
+offset_right = 2628.0
+offset_bottom = 330.0
+mouse_default_cursor_shape = 2
+texture_normal = ExtResource("close")
+
+[node name="ButterflyButton" parent="Panel" instance=ExtResource("2_hero")]
+layout_mode = 0
+offset_left = 2376.0
+offset_top = -77.0
+offset_right = 2874.0
+offset_bottom = 255.0
